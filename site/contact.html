@@ -1,24 +1,26 @@
 <!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><title>Contact Clearsight</title></head>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contact Clearsight</title></head>
 <body>
   <header>
-    <img src="logo.png">
-    <select onchange="location.href = this.value;">
-      <option value="index.html">Home</option>
-      <option value="contact.html">Contact</option>
-    </select>
+    <img src="logo.png" alt="Clearsight">
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
   </header>
   <main>
     <h1>Contact us</h1>
-    <h3>Send a message</h3>
+    <h2>Send a message</h2>
     <form>
-      <input type="email" placeholder="Email">
-      <textarea placeholder="Message"></textarea>
-      <button><svg width="16" height="16"><path d="M2 8h12"/></svg></button>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com">
+      <label for="message">Message</label>
+      <textarea id="message" name="message"></textarea>
+      <button type="submit" style="min-width:44px;min-height:44px">Send message</button>
     </form>
-    <p style="color:#999999;background:#ffffff">We reply within two working days.</p>
-    <a href="faq.html">Click here</a>
+    <p style="color:#595959;background:#ffffff">We reply within two working days.</p>
+    <a href="faq.html">Read the frequently asked questions</a>
   </main>
 </body>
 </html>
