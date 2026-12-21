@@ -3,7 +3,7 @@ const crypto = require('node:crypto');
 
 const LEVEL = { error: 'error', warning: 'warning', note: 'note' };
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
-const SC = { '1.1.1': 'Non-text Content', '1.3.1': 'Info and Relationships', '1.4.2': 'Audio Control', '1.4.3': 'Contrast (Minimum)', '1.4.6': 'Contrast (Enhanced)', '1.4.11': 'Non-text Contrast', '2.1.1': 'Keyboard', '2.4.2': 'Page Titled', '2.4.3': 'Focus Order', '2.4.4': 'Link Purpose (In Context)', '2.4.6': 'Headings and Labels', '2.5.5': 'Target Size (Enhanced)', '2.5.8': 'Target Size (Minimum)', '3.1.1': 'Language of Page', '3.3.2': 'Labels or Instructions', '4.1.2': 'Name, Role, Value' };
+const SC = { '1.1.1': 'Non-text Content', '1.3.1': 'Info and Relationships', '1.4.2': 'Audio Control', '1.4.3': 'Contrast (Minimum)', '1.4.6': 'Contrast (Enhanced)', '1.4.11': 'Non-text Contrast', '2.1.1': 'Keyboard', '2.4.2': 'Page Titled', '2.4.3': 'Focus Order', '2.4.4': 'Link Purpose (In Context)', '2.4.6': 'Headings and Labels', '2.5.5': 'Target Size (Enhanced)', '2.5.8': 'Target Size (Minimum)', '3.1.1': 'Language of Page', '3.2.2': 'On Input', '3.3.2': 'Labels or Instructions', '4.1.2': 'Name, Role, Value' };
 const loc = (i) => (i.url ? i.url + (i.selector ? ' › ' + i.selector : '') : i.relPath + ':' + i.line + ':' + i.column);
 
 // ---------------------------------------------------------------- console
