@@ -1,0 +1,14 @@
+{
+  "name": "clearsight-ci",
+  "version": "1.0.0",
+  "description": "Accessibility (WCAG 2.2) checks for CI/CD: scans HTML, JSX/TSX and Vue source and live pages; outputs SARIF, JUnit, Markdown, JSON and GitLab Code Quality.",
+  "bin": { "clearsight-ci": "bin/clearsight-ci.js" },
+  "main": "src/index.js",
+  "files": ["bin", "src", "README.md", "examples"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/*.test.js", "scan": "node bin/clearsight-ci.js" },
+  "peerDependencies": { "playwright": ">=1.40" },
+  "peerDependenciesMeta": { "playwright": { "optional": true } },
+  "keywords": ["accessibility", "a11y", "wcag", "sarif", "ci", "github-actions", "junit"],
+  "license": "MIT"
+}

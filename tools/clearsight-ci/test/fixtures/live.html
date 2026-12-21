@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><style>
+ body{font-family:system-ui;margin:0;background:#fff}
+ .grey{color:#aaaaaa}
+ .hero{background:linear-gradient(90deg,#ffffff,#999999);padding:20px}
+ .hero p{color:#777777}
+ .photo{background:url(data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=);padding:20px}
+ .photo span{color:#fff}
+ .overlay{background:rgba(0,0,0,.5);color:#666;padding:4px}
+ .btn{background:#22c55e;color:#fff;padding:12px 24px;border:0;display:inline-block}
+ .tiny{width:16px;height:16px;padding:0;border:0;background:#333}
+ input.pale{border:1px solid #eeeeee;background:#fff;padding:10px}
+ .icon svg{fill:#dddddd}
+ .faint{opacity:.4;color:#000}
+</style></head>
+<body>
+<header><nav><a href="/">Home</a> <a href="/shop">Shop</a></nav></header>
+<h2>Products</h2>
+<p class="grey">Low contrast caption text</p>
+<div class="hero"><p>Text over a gradient</p></div>
+<div class="photo"><span>White text on photo</span></div>
+<div class="overlay">Text on dark overlay</div>
+<p class="faint">Faded paragraph</p>
+<img src="team.jpg">
+<img src="IMG_2034.jpg" alt="IMG_2034.jpg">
+<img src="logo.png" alt="Image of our logo">
+<img src="ok.png" alt="Three people packing compostable boxes">
+<a href="/x"></a>
+<a href="/more">Read more</a>
+<p>Long paragraph with an <a href="/inline">inline link</a> inside the text, which is exempt from target size.</p>
+<button></button>
+<button class="tiny" aria-label="Close"></button>
+<a class="btn" href="/buy">Buy now</a>
+<button class="icon" aria-label="Search"><svg width="24" height="24"><rect width="24" height="24"/></svg></button>
+<input class="pale" placeholder="you@example.com">
+<label for="name">Name</label><input id="name" class="pale2">
+<select><option>One</option></select>
+<div role="button">Fake button</div>
+<div onclick="go()">Clickable div</div>
+<span tabindex="3">Jumps the queue</span>
+<div aria-hidden="true"><a href="/hidden">Hidden link</a></div>
+<h4>Skipped heading</h4>
+<h3></h3>
+<iframe src="about:blank"></iframe>
+<video autoplay src="a.mp4"></video>
+</body>
+</html>

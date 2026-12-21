@@ -1,0 +1,69 @@
+# .github/workflows/accessibility.yml
+# Runs Clearsight on every pull request and push to main:
+#  • inline annotations on the PR "Files changed" tab (GitHub code scanning via SARIF)
+#  • a summary table on the workflow run page and as a PR comment
+#  • fails the check when new accessibility errors appear
+name: Accessibility
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write   # upload SARIF to code scanning
+  pull-requests: write     # post/update the summary comment
+
+jobs:
+  clearsight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Option A — vendored copy committed at tools/clearsight-ci (no npm publish needed)
+      # Option B — once published: replace with `npx clearsight-ci@1`
+      - name: Scan source files
+        id: scan
+        run: |
+          node tools/clearsight-ci/bin/clearsight-ci.js site \
+            --format sarif,junit,markdown,github \
+            --out-dir reports \
+            --baseline .clearsight-baseline.json \
+            --summary
+        continue-on-error: true   # upload reports first, fail at the end
+
+      # Optional: audit a preview deployment or a locally started server
+      # - run: npx playwright install --with-deps chromium && npm i -D playwright
+      # - run: node tools/clearsight-ci/bin/clearsight-ci.js --url ${{ env.PREVIEW_URL }} --format sarif --out-dir reports-live
+
+      - name: Upload SARIF to code scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: reports/clearsight.sarif
+          category: clearsight-accessibility
+
+      - name: Inline annotations (works without code scanning too)
+        if: always()
+        run: cat reports/clearsight-github.txt || true
+
+      - name: Comment on the pull request
+        if: github.event_name == 'pull_request' && always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr comment ${{ github.event.pull_request.number }} --body-file reports/clearsight.md --edit-last \
+            || gh pr comment ${{ github.event.pull_request.number }} --body-file reports/clearsight.md
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: accessibility-reports
+          path: reports/
+
+      - name: Fail if new accessibility errors
+        if: steps.scan.outcome == 'failure'
+        run: exit 1

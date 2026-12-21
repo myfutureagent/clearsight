@@ -1,0 +1,12 @@
+#!/bin/sh
+# .git/hooks/pre-commit (or use with husky: npx husky add .husky/pre-commit "sh tools/clearsight-ci/examples/pre-commit/pre-commit")
+# Scans only the staged HTML/JSX/TSX/Vue files and blocks the commit on errors.
+FILES=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(html?|jsx|tsx|vue|svelte)$')
+[ -z "$FILES" ] && exit 0
+node tools/clearsight-ci/bin/clearsight-ci.js $FILES --baseline .clearsight-baseline.json
+STATUS=$?
+if [ $STATUS -eq 1 ]; then
+  echo ""
+  echo "Accessibility errors found. Fix them, or commit with --no-verify to skip."
+fi
+exit $STATUS

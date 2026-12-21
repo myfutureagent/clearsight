@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clearsight accessibility toolkit</title>
+<meta name="claude:search" content="Product website for Clearsight, an accessibility toolkit for Figma with a browser extension and CI/CD check. Visitors read about features for designers, developers and product teams, WCAG coverage, pricing, documentation with a guide for every tool, install steps, release notes and FAQs. Bright cobalt and teal marketing site with an illustrated plugin window and annotated phone screen, similar to a SaaS product landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0f1f);--ink:light-dark(#0c1424,#eef2fb);--mute:light-dark(#4d5870,#a3aec6);--blue:#1f5bff;--teal:#0fae86;--pink:#ff4f7b;--panel:light-dark(#f1f5ff,#121a30);--line:light-dark(#dde4f3,#25304d);--deep:light-dark(#123fb8,#14245a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,44px)}h3{font-size:19px}
+a{color:inherit}p{margin:0 0 1em;max-width:66ch}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{font-size:18px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid transparent}
+.btn.pri{background:#fff;color:#0c1424}.btn.out{border-color:currentColor}
+.btn.blue{background:var(--blue);color:#fff}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px Manrope,sans-serif;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-style:normal;background:linear-gradient(135deg,var(--blue),var(--teal))}
+nav.top .links{display:flex;gap:18px;overflow-x:auto;flex:1;font-size:14px;font-weight:500}
+nav.top .links a{text-decoration:none;color:var(--mute);white-space:nowrap;padding:10px 0}
+nav.top .links a:hover{color:var(--ink)}
+@media(max-width:760px){nav.top .links{display:none}}
+</style>
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><i aria-hidden="true">◐</i>Clearsight</a>
+    <div class="links scroll">
+      <a href="#features">Features</a><a href="#roles">Who it's for</a><a href="#beyond">Browser &amp; CI</a>
+      <a href="#wcag">WCAG coverage</a><a href="#pricing">Pricing</a><a href="#install">Install</a><a href="#docs">Docs</a><a href="#changelog">Release notes</a><a href="#faq">FAQ</a>
+    </div>
+    <a class="btn blue" href="#install">Get the plugin</a>
+  </div>
+</nav>
+
+<style>
+.hero{background:linear-gradient(160deg,#1a4be0 0%,#123fb8 55%,#07604e 120%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,58px);letter-spacing:-.5px}
+.hero p{font-size:19px;color:#f2f6ff}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.hero small{display:block;margin-top:18px;color:#e6edff;font-size:14px}
+.stage{position:relative;height:clamp(360px,42vw,500px)}
+.phone{position:absolute;left:0;top:6%;width:44%;height:88%;background:#fff;border-radius:28px;box-shadow:0 30px 60px rgba(4,16,60,.45);padding:12px;color:#0c1424;overflow:hidden;border:6px solid #0c1424}
+.phone .hd{background:#0f172a;color:#fff;border-radius:10px;padding:10px;font:700 12px Manrope;position:relative}
+.phone .hro{margin-top:8px;height:28%;border-radius:10px;background:linear-gradient(90deg,#9a3412,#b45309);padding:10px;font:800 13px/1.15 Manrope;color:#fff;position:relative}
+.phone .ln{height:7px;border-radius:4px;background:#d7dde8;margin:8px 0}
+.phone .bt{position:absolute;left:12px;right:12px;bottom:14px;height:34px;border-radius:9px;background:#157f3d;color:#fff;display:grid;place-items:center;font:700 12px Manrope}
+.tag{position:absolute;font:700 10px Inter;color:#fff;padding:2px 7px;border-radius:9px;white-space:nowrap}
+.dash{position:absolute;border:2px dashed}
+.win{position:absolute;right:0;top:0;width:60%;height:100%;background:#fff;border-radius:16px;box-shadow:0 30px 70px rgba(4,16,60,.5);color:#0c1424;overflow:hidden;font-size:12px}
+.win .bar{height:34px;background:#f1f3f7;display:flex;align-items:center;gap:6px;padding:0 12px;font-weight:600;color:#4d5870}
+.win .bar b{width:10px;height:10px;border-radius:50%;background:#d6dbe5}
+.win .in{padding:12px}
+.sf{height:38px;border-radius:10px;background:linear-gradient(110deg,#1a4be0,#07604e);color:#fff;display:grid;place-items:center;font:800 13px Manrope;margin-bottom:10px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.sw div{border:1px solid #dde4f3;border-radius:8px;overflow:hidden}
+.sw span{display:block;height:34px}.sw em{display:block;font:600 11px ui-monospace,monospace;padding:3px 6px;font-style:normal}
+.rt{font:800 30px Manrope;text-align:center;margin:2px 0}
+.ck{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.ck div{border:1px solid #dde4f3;border-radius:7px;padding:5px 7px;display:flex;justify-content:space-between;align-items:center}
+.ok,.no{width:15px;height:15px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:9px;font-weight:800}
+.ok{background:#14ae5c}.no{background:#e5383b}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.stage{height:420px}}
+</style>
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Catch accessibility problems while you design, not after you ship.</h1>
+      <p>Clearsight is an accessibility toolkit for Figma. It checks contrast on real backgrounds, simulates how people with low vision see your screens, audits whole pages, fixes what it safely can, and hands developers the code.</p>
+      <div class="cta"><a class="btn pri" href="#install">Install in Figma</a><a class="btn out" href="#features">See every feature</a></div>
+      <small>Free · runs entirely inside Figma · nothing leaves your file</small>
+    </div>
+    <div class="stage" role="img" aria-label="Illustration: the Clearsight plugin auditing a phone screen and suggesting a darker button colour">
+      <div class="phone" aria-hidden="true">
+        <div class="hd">Fairwattle</div>
+        <div class="hro">Eco packaging, made fair</div>
+        <div class="ln" style="width:70%"></div><div class="ln"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:60%"></div>
+        <div class="bt">Order now</div>
+        <span class="tag" style="background:#07604e;top:4px;left:10px">Header</span>
+        <span class="tag" style="background:#8a3a06;top:58px;left:20px">H1</span>
+        <span class="dash" style="border-color:#c62828;right:16px;bottom:12px;left:10px;height:40px"></span>
+        <span class="tag" style="background:#b71c1c;right:14px;bottom:56px">Fixed · 5.1:1</span>
+        <span class="tag" style="background:#6b3deb;left:4px;bottom:56px">1</span>
+      </div>
+      <div class="win" aria-hidden="true">
+        <div class="bar"><b></b><b></b><b></b>&nbsp;Clearsight</div>
+        <div class="in">
+          <div class="sf">⚡ Scan &amp; fix selection</div>
+          <div class="sw"><div><span style="background:#ffffff;border-bottom:1px solid #dde4f3"></span><em>#FFFFFF · Text</em></div><div><span style="background:#22c55e"></span><em>#22C55E · Background</em></div></div>
+          <div class="rt">2.28<small style="font-size:15px">:1</small></div>
+          <div class="ck"><div>AA normal <span class="no">✕</span></div><div>AA large <span class="no">✕</span></div><div>AAA normal <span class="no">✕</span></div><div>UI 3:1 <span class="no">✕</span></div></div>
+          <div style="margin-top:8px;border:1px solid #dde4f3;border-radius:8px;padding:7px"><b>Suggested fix</b><br><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#157f3d;vertical-align:middle"></span> Darken button to #157F3D · 5.1:1 <span class="ok">✓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.feat .wrap>p{margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.card{background:var(--panel);border-radius:16px;padding:22px}
+.card svg{width:34px;height:34px;color:var(--blue);margin-bottom:10px}
+.card p{color:var(--mute);font-size:15px;margin:0}
+.card ul{margin:10px 0 0;padding-left:18px;color:var(--mute);font-size:14px}
+.sub{margin:36px 0 14px;font-size:22px}
+</style>
+<main id="main">
+<section class="band feat" id="features">
+  <div class="wrap">
+    <h2>Everything you need to test and annotate in Figma</h2>
+    <p class="lead">Two kinds of tools. Testing tools find and fix problems. Annotation tools record how a screen should work for screen readers and keyboards, so developers build it right.</p>
+    <h3 class="sub">Testing tools</h3>
+    <div class="grid" id="testing"></div>
+    <h3 class="sub">Annotation tools</h3>
+    <div class="grid" id="annotate"></div>
+  </div>
+</section>
+
+<style>
+.roles{background:var(--panel)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 24px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.role{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.role ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.role li{background:var(--bg);border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.role li b{display:block}
+.role li span{color:var(--mute);font-size:14px}
+@media(max-width:760px){.role{grid-template-columns:1fr}}
+</style>
+<section class="band roles" id="roles">
+  <div class="wrap">
+    <h2>Built for the whole product team</h2>
+    <div class="tabs" role="tablist" id="roleTabs">
+      <button role="tab" aria-selected="true" data-r="0" id="t0">Designers</button>
+      <button role="tab" aria-selected="false" data-r="1" id="t1">Developers</button>
+      <button role="tab" aria-selected="false" data-r="2" id="t2">Product managers</button>
+    </div>
+    <div class="role" id="rolePane" role="tabpanel"></div>
+  </div>
+</section>
+
+<style>
+.beyond .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.beyond h2{grid-column:1/-1;margin-bottom:0}
+.bx{border:2px solid var(--line);border-radius:18px;padding:24px}
+.st{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:10px;background:color-mix(in srgb,var(--teal) 18%,transparent);color:light-dark(#05553f,#5fe0bd);margin-bottom:10px}
+.st.dev{background:color-mix(in srgb,var(--pink) 16%,transparent);color:light-dark(#b0244b,#ff9db6)}
+pre{background:#0c1424;color:#dfe7ff;border-radius:12px;padding:14px;font:13px/1.5 ui-monospace,Menlo,monospace;margin:12px 0 0}
+.cp{float:right;min-height:32px;border-radius:8px;border:0;background:#24304d;color:#fff;padding:0 10px;cursor:pointer;font:600 12px Inter}
+</style>
+<section class="band beyond" id="beyond">
+  <div class="wrap">
+    <h2>Beyond Figma: the browser and your pipeline</h2>
+    <div class="bx">
+      <span class="st">Live in Figma</span>
+      <h3>Figma plugin</h3>
+      <p>Every testing and annotation tool on this page, plus hand-off code for HTML/ARIA, SwiftUI, Jetpack Compose and React Native.</p>
+    </div>
+    <div class="bx">
+      <span class="st">Ready to install</span>
+      <h3>Browser extension</h3>
+      <p>Audit any live page in Chrome, Edge, Brave, Arc or Firefox. It checks contrast on computed colours, names and labels, headings, landmarks, focus order and tap targets. It also simulates vision and exports tickets. <a href="#docs-ext-install">Install guide</a></p>
+    </div>
+    <div class="bx">
+      <span class="st">Ready to install</span>
+      <h3>CI/CD checks</h3>
+      <p>Scan HTML, JSX, TSX, Vue and Svelte on every pull request, or audit live URLs. Results go to SARIF for GitHub code scanning, JUnit, GitLab Code Quality or Markdown summaries. Fail the build only on new issues. <a href="#docs-ci-start">Quick start</a></p>
+      <pre><button class="cp" data-copy="ci">Copy</button><code id="ci">node tools/clearsight-ci/bin/clearsight-ci.js src \
+  --format sarif,markdown --out-dir reports \
+  --baseline .clearsight-baseline.json</code></pre>
+    </div>
+  </div>
+</section>
+
+<style>
+.wcag{background:var(--deep);color:#fff}
+.wcag p.lead{color:#d6e1ff}
+.crit{display:grid;gap:8px;margin-top:22px}
+.cr{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1.3fr) 70px;gap:12px;align-items:center;background:rgba(255,255,255,.08);border-radius:12px;padding:12px 16px}
+.cr b{font:800 17px Manrope}
+.cr em{font-style:normal;color:#cfdbff;font-size:14px}
+.lv{justify-self:end;font-size:13px;font-weight:700;background:#fff;color:#14245a;border-radius:8px;padding:2px 8px}
+@media(max-width:700px){.cr{grid-template-columns:70px minmax(0,1fr) 54px}.cr em{grid-column:1/-1}}
+</style>
+<section class="band wcag" id="wcag">
+  <div class="wrap">
+    <h2>Mapped to WCAG 2.2</h2>
+    <p class="lead">Every check in Clearsight points to the success criterion it helps you meet. That covers WCAG 2.2, which also underpins Section 508 in the US and EN 301 549 under the European Accessibility Act. Design checks can't prove a product conforms. Pair them with testing on the built product.</p>
+    <div class="crit" id="crit"></div>
+  </div>
+</section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}
+.plan{border:2px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column}
+.plan.main{border-color:var(--blue)}
+.price{font:800 40px Manrope;margin:6px 0}
+.price small{font-size:15px;color:var(--mute);font-weight:500}
+.plan ul{padding-left:18px;color:var(--mute);font-size:15px;flex:1}
+</style>
+<section class="band" id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="lead">The Figma plugin, the browser extension and the CI/CD check are free. Cloud features that need hosting are planned. They aren't on sale and aren't priced yet.</p>
+    <div class="plans">
+      <div class="plan main"><h3>Plugin</h3><div class="price">Free</div>
+        <ul><li>All testing tools: contrast, typography, touch targets, vision, full audit</li><li>All annotation tools, with Figma Dev Mode annotations</li><li>Fix all, design-system colour suggestions, scan history</li><li>CSV, report and ticket export</li><li>Optional AI alt text with your own Anthropic API key</li></ul>
+        <a class="btn blue" href="#install">Install</a></div>
+      <div class="plan"><h3>Developer tools</h3><div class="price">Free</div>
+        <ul><li>Browser extension for live pages</li><li>CI/CD CLI with SARIF, JUnit and Markdown output</li><li>Baselines so builds fail only on new issues</li></ul>
+        <a class="btn blue" href="#docs-ext-install" style="align-self:start">Install guides</a></div>
+      <div class="plan"><h3>Team cloud</h3><div class="price">Planned</div>
+        <ul><li>Automatic monitoring of Figma files through the Figma API</li><li>Shared reports and history across projects</li><li>Colour suggestions from shared team libraries</li><li>Slack, Jira and Linear alerts</li></ul>
+        <span class="st dev" style="align-self:start">Not yet available</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.install{background:var(--panel)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:20px;counter-reset:s}
+.step{background:var(--bg);border-radius:16px;padding:20px;border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font:800 16px Manrope;margin-bottom:10px}
+.step p{color:var(--mute);font-size:15px;margin:0}
+.note{margin-top:18px;font-size:14px;color:var(--mute)}
+</style>
+<section class="band install" id="install">
+  <div class="wrap">
+    <h2>Install the Figma plugin in four steps</h2>
+    <p class="lead">For now, Clearsight is installed as a development plugin from its folder. A Figma Community listing will make it a one-click install.</p>
+    <div class="steps">
+      <div class="step"><h3>Get the folder</h3><p>Ask the Clearsight team for the plugin folder, and keep it somewhere permanent.</p></div>
+      <div class="step"><h3>Open Figma desktop</h3><p>Development plugins can only be imported in the Figma desktop app, not the browser.</p></div>
+      <div class="step"><h3>Import the manifest</h3><p>Go to Plugins, then Development, then “Import plugin from manifest…”, and choose manifest.json.</p></div>
+      <div class="step"><h3>Run it</h3><p>Go to Plugins, then Development, then Clearsight. Try “Create sample screen” on the Audit page to see every check work.</p></div>
+    </div>
+    <p class="note">Developers: <a href="#docs-ext-install">install the browser extension</a> or <a href="#docs-ci-start">add the CI/CD check</a>. Every tool has a guide in the <a href="#docs-start">documentation</a>.</p>
+  </div>
+</section>
+
+
+<style>
+.docs .wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.dnav{position:sticky;top:80px;display:grid;gap:2px;max-height:calc(100vh - 100px);overflow:auto}
+.dnav .dg{font-size:13px;font-weight:700;color:var(--mute);margin:14px 0 4px}
+.dnav a{text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px}
+.dnav a[aria-current=page]{background:var(--panel);color:var(--blue);font-weight:600}
+.doc{display:none}.doc.on{display:block}
+.doc h2{font-size:clamp(26px,3vw,36px)}
+.doc h3{margin-top:26px}
+.doc li{margin-bottom:6px}
+.crumb{font-size:14px;color:var(--blue);font-weight:600;margin-bottom:4px}
+.tip{background:var(--panel);border-radius:12px;padding:12px 16px;font-size:15px;max-width:none}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:10px 0 18px}
+.dgrid div{border:1px solid var(--line);border-radius:12px;padding:12px}.dgrid b{display:block}.dgrid span{color:var(--mute);font-size:14px}
+.doc table{border-collapse:collapse;width:100%;font-size:15px}.doc th,.doc td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.doc code{background:var(--panel);padding:1px 5px;border-radius:5px;font-size:.9em}
+.doc pre code{background:none;padding:0}
+dt{font-weight:700;margin-top:14px}dd{margin:4px 0 0;color:var(--mute)}
+.dsel{display:none;width:100%;min-height:44px;font-size:16px;border-radius:10px;padding:0 10px;margin-bottom:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+@media(max-width:820px){.docs .wrap{grid-template-columns:1fr}.dnav{display:none}.dsel{display:block}}
+</style>
+<section class="band docs" id="docs">
+  <div class="wrap" style="display:block;margin-bottom:18px"><h2>Documentation</h2><p class="lead">Guides for every tool, from installing to developer hand-off.</p></div>
+  <div class="wrap">
+    <nav class="dnav" aria-label="Documentation"><div class="dg">Get started</div><a href="#docs-start">Getting started</a><div class="dg">Testing tools</div><a href="#docs-contrast">Contrast checker</a><a href="#docs-audit">Scan & fix (full audit)</a><a href="#docs-typography">Typography</a><a href="#docs-targets">Touch targets</a><a href="#docs-vision">Vision simulator</a><div class="dg">Annotation tools</div><a href="#docs-alt">Alt text</a><a href="#docs-focus">Focus order</a><a href="#docs-headings">Headings & roles</a><a href="#docs-landmarks">Landmarks</a><a href="#docs-notes">Screen-reader notes</a><a href="#docs-handoff">Developer hand-off</a><a href="#docs-settings">Settings</a><div class="dg">Browser extension</div><a href="#docs-ext-install">Install the extension</a><a href="#docs-ext-use">Using the extension</a><div class="dg">CI/CD</div><a href="#docs-ci-start">Quick start</a><a href="#docs-ci-outputs">Outputs & baselines</a><a href="#docs-ci-config">Configuration & rules</a><a href="#docs-ci-templates">CI templates</a><div class="dg">Help</div><a href="#docs-trouble">Troubleshooting</a></nav>
+    <div>
+      <label class="dsel-l" for="dsel" style="position:absolute;left:-9999px">Choose a guide</label>
+      <select id="dsel" class="dsel"><option value="docs-start">Get started — Getting started</option><option value="docs-contrast">Testing tools — Contrast checker</option><option value="docs-audit">Testing tools — Scan & fix (full audit)</option><option value="docs-typography">Testing tools — Typography</option><option value="docs-targets">Testing tools — Touch targets</option><option value="docs-vision">Testing tools — Vision simulator</option><option value="docs-alt">Annotation tools — Alt text</option><option value="docs-focus">Annotation tools — Focus order</option><option value="docs-headings">Annotation tools — Headings & roles</option><option value="docs-landmarks">Annotation tools — Landmarks</option><option value="docs-notes">Annotation tools — Screen-reader notes</option><option value="docs-handoff">Annotation tools — Developer hand-off</option><option value="docs-settings">Annotation tools — Settings</option><option value="docs-ext-install">Browser extension — Install the extension</option><option value="docs-ext-use">Browser extension — Using the extension</option><option value="docs-ci-start">CI/CD — Quick start</option><option value="docs-ci-outputs">CI/CD — Outputs & baselines</option><option value="docs-ci-config">CI/CD — Configuration & rules</option><option value="docs-ci-templates">CI/CD — CI templates</option><option value="docs-trouble">Help — Troubleshooting</option></select>
+      <article id="docs-start" class="doc"><p class="crumb">Get started</p><h2>Getting started</h2>
+<p>Clearsight has three parts. Use the ones that fit your team:</p>
+<div class="dgrid"><div><b>Figma plugin</b><span>For designers. Test, fix and annotate designs.</span></div><div><b>Browser extension</b><span>For developers and QA. Audit any live web page.</span></div><div><b>CI/CD check</b><span>For engineering. Catch regressions in every pull request.</span></div></div>
+<h3>Install the Figma plugin</h3>
+<ol><li>Get the <b>Clearsight</b> plugin folder from your team and keep it somewhere permanent, for example Documents/Figma Plugins/Clearsight.</li><li>Open the <b>Figma desktop app</b>. Development plugins can't be imported in the browser.</li><li>Open any design file, then go to <b>Plugins → Development → Import plugin from manifest…</b> and choose <code>manifest.json</code>.</li><li>Run it from <b>Plugins → Development → Clearsight</b>. After you've run it once, it also appears in Recents.</li></ol>
+<p class="tip">New to Clearsight? Open <b>Full audit</b> and click <b>Create sample screen</b>. You'll get a test screen with known problems, so you can try every tool.</p>
+<h3>Your first scan</h3>
+<ol><li>Select a frame.</li><li>On the home screen, click <b>Scan &amp; fix selection</b>.</li><li>Review the <b>Violations</b> first, then the <b>Potential issues</b>. Click any row to jump to the layer.</li><li>Click <b>Fix all fixable</b>. Contrast and typography are corrected and the scan runs again.</li><li>Fix what's left by hand, for example tap areas and wording. Then use the annotation tools for hand-off.</li></ol></article><article id="docs-contrast" class="doc"><p class="crumb">Testing tools</p><h2>Contrast checker</h2>
+<p>Select a text layer, a shape, or two layers. Clearsight finds the real colour behind text by walking sibling layers, semi-transparent overlays and parent frames. For gradients it tests the worst stop. For photos, the audit measures the actual pixels behind the text.</p>
+<ul><li><b>Results:</b> the WCAG 2.2 ratio, with pass/fail for AA and AAA (normal and large text) and for UI graphics (3:1). The APCA Lc value is shown with guidance.</li><li><b>Nearest passing colours:</b> keeps your hue and moves only the lightness. Choose a target (4.5, 3 or 7) and whether to adjust the foreground or the background.</li><li><b>From your design system:</b> passing colours from this file's paint styles and colour variables.</li><li><b>Apply foreground to selection</b> recolours the selected layer. The <b>eyedropper</b> on each swatch picks a colour from the screen, where Figma allows it.</li></ul>
+<p class="tip">Large text means 24px and up, or 18.66px and up when bold. It only needs 3:1.</p></article><article id="docs-audit" class="doc"><p class="crumb">Testing tools</p><h2>Scan & fix (full audit)</h2>
+<p>Audits the selected frames, or the whole page. Choose the checks: text contrast, the AAA level, touch targets (24, 44 or 48), typography, icon and input-border contrast, alt text, language, and skipping layers inside component instances.</p>
+<ul><li>Results are grouped as <b>Violations</b>, <b>Potential issues</b> and <b>passed</b>. Each row shows its frame. Identical issues are grouped with a “×3 layers” count, and clicking one selects them all.</li><li><b>Fix</b> or <b>Fix all fixable</b> corrects contrast and typography. Buttons keep their label colour and the button fill is adjusted instead. Placeholder text is darkened instead of the field. Design-system colours are used when one passes.</li><li><b>Ignore</b> hides an issue on that layer. <b>Restore ignored</b> brings them all back.</li><li><b>Scan history</b> shows what's new and what's resolved since the last scan, with timestamps.</li><li><b>Export CSV</b>, <b>Copy report</b> or <b>Copy as tickets</b> (Markdown for Jira, Linear or GitHub), with WCAG references and links back to the layer.</li></ul></article><article id="docs-typography" class="doc"><p class="crumb">Testing tools</p><h2>Typography</h2>
+<p>Select a text layer. Use <b>−</b> and <b>+</b> to change the size, and the alignment buttons to change alignment. Changes apply live in Figma. The checks cover your minimum size, left alignment for paragraphs, line height (aim for 1.5× in paragraphs) and long all-caps text.</p>
+<p><b>Apply to all matching text</b> updates every text layer on the page that had the same size and alignment as this one did before your change. Use it to fix a whole text style in one go.</p></article><article id="docs-targets" class="doc"><p class="crumb">Testing tools</p><h2>Touch targets</h2>
+<p>Select a button, link, icon or control. Choose a platform: iOS 44pt, Android 48dp, Web AA 24px or Web AAA 44px. Clearsight shows the width × height and whether each passes. <b>Enlarge to minimum</b> grows the layer and keeps its centre where it is. Use <b>Audit all targets</b> to check a whole frame.</p>
+<p class="tip">Clearsight recognises interactive layers by their prototype click interactions, or by names like Button, Link, Toggle, Tab or Input. Naming layers well makes every check more accurate.</p></article><article id="docs-vision" class="doc"><p class="crumb">Testing tools</p><h2>Vision simulator</h2>
+<p>Select a frame and click <b>Capture selected frame</b>. Preview any of 10 simulations: protanopia, deuteranopia, deuteranomaly, tritanopia, achromatopsia, blurred vision, cataracts, loss of contrast, ghosting and bright light. Tick the ones you want, then use <b>Place ticked side by side</b> to put labelled copies next to your frame for review.</p>
+<p class="tip">The colour-blindness simulations use the Machado (2009) model in linear RGB. They're approximations, so use them to spot reliance on colour. They don't replace testing with people.</p></article><article id="docs-alt" class="doc"><p class="crumb">Annotation tools</p><h2>Alt text</h2>
+<p>Select an image layer, write what it conveys, and click <b>Save alt text</b>. Or click <b>Mark decorative</b> for images that add nothing. Warnings appear as you type: starting with “image of”, looking like a file name, too short, or longer than about 150 characters. <b>Find images without alt</b> selects every image still missing alt text.</p>
+<h3>AI suggestions (optional)</h3>
+<p>Add your own Anthropic API key, which is stored only on your computer, and pick a language. Then click <b>Suggest for selected image</b> to get three options. Only that one image is sent, and only when you click. Always review the suggestions.</p></article><article id="docs-focus" class="doc"><p class="crumb">Annotation tools</p><h2>Focus order</h2>
+<p><b>Auto-detect interactive</b> numbers every control in reading order. You can also select layers and click <b>Number selection</b>, or add stops one at a time with <b>Add as next stop</b>. Use <b>▲ Earlier</b> and <b>▼ Later</b> to reorder, and <b>Remove</b> to take a stop out. The others renumber themselves. The list shows each stop's text, and a dashed path joins the stops on the canvas. You can turn the path off in Settings.</p></article><article id="docs-headings" class="doc"><p class="crumb">Annotation tools</p><h2>Headings & roles</h2>
+<p><b>Auto-detect from text sizes</b> finds your body size and suggests H1 to H6 from the larger, shorter text. Or select a layer and click a level. Choose a platform (Web, iOS or Android) so the label says what developers should use. Roles and states (button, link, checkbox, tab, dialog, live region, hidden) can be tagged here too.</p></article><article id="docs-landmarks" class="doc"><p class="crumb">Annotation tools</p><h2>Landmarks</h2>
+<p><b>Auto-detect from layer names</b> tags frames called Header, Nav, Main, Footer, Sidebar, Search or Form. Or select a region and pick a landmark. These are the regions screen-reader users jump between.</p></article><article id="docs-notes" class="doc"><p class="crumb">Annotation tools</p><h2>Screen-reader notes</h2>
+<p>Choose a platform: accessible name (any platform), Web ARIA, iOS VoiceOver, Android TalkBack, Windows Narrator, TV, React Native or a general note. Then pick a role and enter the name, state and hint. <b>Auto-draft for all controls</b> writes a note for every interactive element, using its text as the name. Controls with no text, such as icon buttons, are flagged <b>NEEDS LABEL</b> in red.</p></article><article id="docs-handoff" class="doc"><p class="crumb">Annotation tools</p><h2>Developer hand-off</h2>
+<ul><li><b>Create notes panel beside frame:</b> a tidy summary of every annotation, grouped by type, placed next to the frame.</li><li><b>Figma annotations (Dev Mode):</b> each note is also added as a native Figma annotation in an “Accessibility” category. Developers see it in Dev Mode, which needs a paid Figma seat.</li><li><b>Generate code snippets:</b> semantics for every annotated layer in HTML/ARIA, SwiftUI, Jetpack Compose or React Native. Copy them into a ticket or pull request.</li><li><b>Refresh annotation positions</b> moves annotations to follow layers you've moved, and removes ones whose layer was deleted.</li></ul></article><article id="docs-settings" class="doc"><p class="crumb">Annotation tools</p><h2>Settings</h2>
+<p>Click the gear icon. You can set: the tool that opens on launch, the colour format (HEX, RGB or HSL), the headline contrast model (WCAG ratio or APCA Lc), the default conformance level, the default platform for notes and code, the AI alt-text language, whether suggestions show, the focus path, Dev Mode annotations, and which tools appear on the home menu. Settings are saved on your computer.</p></article><article id="docs-ext-install" class="doc"><p class="crumb">Browser extension</p><h2>Install the extension</h2>
+<h3>Chrome, Edge, Brave, Arc or Opera</h3>
+<ol><li>Unzip the <b>Clearsight browser extension</b> folder somewhere permanent.</li><li>Open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>) and turn on <b>Developer mode</b>.</li><li>Click <b>Load unpacked</b> and choose the folder.</li><li>Pin Clearsight to the toolbar. Click it to open the side panel.</li></ol>
+<h3>Firefox 115 and later</h3>
+<ol><li>Rename <code>manifest.firefox.json</code> to <code>manifest.json</code>.</li><li>Open <code>about:debugging#/runtime/this-firefox</code> and click <b>Load Temporary Add-on…</b>, then choose it.</li><li>Open it from View → Sidebar → Clearsight.</li></ol>
+<p class="tip">Firefox removes temporary add-ons when it restarts. To keep it, sign the add-on (unlisted) through addons.mozilla.org.</p></article><article id="docs-ext-use" class="doc"><p class="crumb">Browser extension</p><h2>Using the extension</h2>
+<p>Open the page you want to test and click <b>Scan</b> in the side panel. Issues are grouped by WCAG criterion and can be filtered by violations or potential issues.</p>
+<ul><li><b>Show on page</b> scrolls to an element and outlines it. <b>Outline all on page</b> marks everything at once.</li><li><b>Ignore</b> remembers your choice for each site.</li><li><b>Export</b> as CSV, JSON or Markdown tickets.</li><li><b>Focus order</b> numbers every Tab stop and draws the path. Positive tabindex shows in red.</li><li><b>Vision</b> applies colour-vision and low-vision filters to the live page.</li><li><b>Contrast</b> is a manual checker with AA and AAA results, APCA, and the nearest passing colours.</li></ul>
+<h3>What it checks</h3>
+<div class="scroll"><table><thead><tr><th>Check</th><th>WCAG</th></tr></thead><tbody>
+<tr><td>Text contrast on computed colours (transparency, opacity, gradients). Text over images is flagged</td><td>1.4.3 / 1.4.6</td></tr>
+<tr><td>Input border and icon contrast</td><td>1.4.11</td></tr>
+<tr><td>Target size, 24px AA (with the spacing exception) or 44px AAA</td><td>2.5.8 / 2.5.5</td></tr>
+<tr><td>Missing or weak alt text</td><td>1.1.1</td></tr>
+<tr><td>Links and buttons with no name, vague link text</td><td>4.1.2 / 2.4.4</td></tr>
+<tr><td>Heading structure, landmarks</td><td>1.3.1 / 2.4.6</td></tr>
+<tr><td>Unlabelled fields, placeholder-only labels</td><td>4.1.2 / 3.3.2</td></tr>
+<tr><td>Page language and title</td><td>3.1.1 / 2.4.2</td></tr>
+<tr><td>Positive tabindex, fake buttons, focusable content inside aria-hidden</td><td>2.4.3 / 2.1.1</td></tr>
+<tr><td>Untitled iframes, autoplaying media</td><td>4.1.2 / 1.4.2</td></tr>
+</tbody></table></div>
+<p class="tip">Everything runs in your browser and nothing is sent anywhere. It needs permission to read pages so it can audit whichever tab you open.</p></article><article id="docs-ci-start" class="doc"><p class="crumb">CI/CD</p><h2>Quick start</h2>
+<p><code>clearsight-ci</code> scans HTML, JSX, TSX, Vue and Svelte source on every change. With Playwright installed, it can also audit live URLs using the same engine as the browser extension. It needs Node 18 or later and has no dependencies.</p>
+<pre><button class="cp" data-copy="ci1">Copy</button><code id="ci1">node tools/clearsight-ci/bin/clearsight-ci.js src                       # scan source
+node tools/clearsight-ci/bin/clearsight-ci.js --url https://staging.example.com   # live page (needs Playwright)
+node tools/clearsight-ci/bin/clearsight-ci.js src --format sarif,junit,markdown --out-dir reports</code></pre>
+<p>Copy the <code>clearsight-ci</code> folder into your repository at <code>tools/clearsight-ci</code>. The CI templates expect it there.</p>
+<h3>Exit codes</h3>
+<ul><li><code>0</code> passed · <code>1</code> the accessibility gate failed · <code>2</code> usage or config error.</li><li><code>--fail-on error|warning|none</code> and <code>--max-issues N</code> control the gate.</li><li>A live URL that fails to load fails the build, unless <code>allowPageErrors</code> is true.</li></ul></article><article id="docs-ci-outputs" class="doc"><p class="crumb">CI/CD</p><h2>Outputs & baselines</h2>
+<div class="scroll"><table><thead><tr><th>--format</th><th>Use it for</th></tr></thead><tbody>
+<tr><td>console</td><td>Readable output in logs (the default)</td></tr>
+<tr><td>sarif</td><td>GitHub code scanning, with inline annotations on pull requests</td></tr>
+<tr><td>github</td><td>Inline pull request annotations, without setting up code scanning</td></tr>
+<tr><td>junit</td><td>Test reports in GitLab, Bitbucket, Jenkins, Azure DevOps and CircleCI</td></tr>
+<tr><td>markdown</td><td>Pull request comments and the GitHub step summary</td></tr>
+<tr><td>codeclimate</td><td>GitLab Code Quality in merge requests</td></tr>
+<tr><td>json</td><td>Dashboards and your own tools</td></tr>
+</tbody></table></div>
+<h3>Adopt it on an existing codebase</h3>
+<p>Run this once to accept today's issues. After that, only <b>new</b> issues fail the build:</p>
+<pre><button class="cp" data-copy="ci2">Copy</button><code id="ci2">node tools/clearsight-ci/bin/clearsight-ci.js src --baseline .clearsight-baseline.json --update-baseline</code></pre>
+<p>Fingerprints survive code being moved around, and reports count how many issues were fixed since the baseline. To silence a single line, put <code>&lt;!-- clearsight-disable-next-line img-alt --&gt;</code> or <code>{/* clearsight-disable-next-line */}</code> above it.</p></article><article id="docs-ci-config" class="doc"><p class="crumb">CI/CD</p><h2>Configuration & rules</h2>
+<p>Put the settings in <code>.clearsightrc.json</code>, or under a <code>"clearsight"</code> key in package.json:</p>
+<pre><button class="cp" data-copy="ci3">Copy</button><code id="ci3">{
+  &quot;level&quot;: &quot;AA&quot;,
+  &quot;include&quot;: [&quot;**/*.html&quot;, &quot;**/*.jsx&quot;, &quot;**/*.tsx&quot;, &quot;**/*.vue&quot;],
+  &quot;ignore&quot;: [&quot;**/node_modules/**&quot;, &quot;**/dist/**&quot;, &quot;legacy/**&quot;, &quot;**/*.stories.tsx&quot;],
+  &quot;rules&quot;: {
+    &quot;img-alt-quality&quot;: &quot;warning&quot;,
+    &quot;heading-order&quot;: &quot;warning&quot;,
+    &quot;tabindex-positive&quot;: &quot;error&quot;,
+    &quot;link-text-vague&quot;: &quot;off&quot;
+  },
+  &quot;failOn&quot;: &quot;error&quot;,
+  &quot;maxIssues&quot;: 0,
+  &quot;baseline&quot;: &quot;.clearsight-baseline.json&quot;,
+  &quot;urls&quot;: [],
+  &quot;allowPageErrors&quot;: false
+}</code></pre>
+<h3>Rules for source files</h3>
+<p>img-alt, img-alt-quality, click-events-have-key-events, tabindex-positive, label, control-has-name, link-text-vague, html-lang, document-title, heading-order, empty-heading, media-autoplay, aria-hidden-focus, frame-title, inline-contrast. Run <code>--list-rules</code> for details.</p>
+<p class="tip">Source scanning reads your code, not the rendered result. It only checks contrast when both colours are set inline on the same element. Point <code>--url</code> at a preview deployment for full rendered checks.</p></article><article id="docs-ci-templates" class="doc"><p class="crumb">CI/CD</p><h2>CI templates</h2>
+<p>Ready-made setups are included in the <code>examples/</code> folder:</p>
+<ul><li><b>GitHub Actions:</b> SARIF upload, inline annotations, a step summary, a pull request comment that updates itself, an artifact, and the gate.</li><li><b>GitLab CI:</b> Code Quality and JUnit in the merge request widget, plus an optional live-URL job.</li><li><b>Bitbucket Pipelines:</b> JUnit in test-reports.</li><li><b>Pre-commit hook:</b> scans only the staged files. Also works with pre-commit.com.</li></ul>
+<pre><button class="cp" data-copy="ci4">Copy</button><code id="ci4"># .github/workflows/accessibility.yml (excerpt)
+- uses: actions/checkout@v4
+- uses: actions/setup-node@v4
+  with: { node-version: 20 }
+- run: |
+    node tools/clearsight-ci/bin/clearsight-ci.js src \
+      --format sarif,junit,markdown,github --out-dir reports \
+      --baseline .clearsight-baseline.json --summary
+- uses: github/codeql-action/upload-sarif@v3
+  if: always()
+  with: { sarif_file: reports/clearsight.sarif }</code></pre>
+<p class="tip">The templates have been syntax-checked. Run each one once in your own pipeline before you rely on it.</p></article><article id="docs-trouble" class="doc"><p class="crumb">Help</p><h2>Troubleshooting</h2>
+<dl>
+<dt>I can't find “Import plugin from manifest”</dt><dd>It's only in the Figma desktop app. Download it from figma.com/downloads.</dd>
+<dt>Contrast says “text over an image”</dt><dd>Run the audit, which measures the photo's pixels. On the Contrast page, type the darkest and lightest colours behind the text yourself.</dd>
+<dt>A button wasn't checked for touch-target size</dt><dd>Give the layer a clear name (Button, Link, Tab…) or add a click interaction in Prototype mode.</dd>
+<dt>The eyedropper doesn't work</dt><dd>Some Figma versions block it inside plugins. Select the layer instead, or type the hex value.</dd>
+<dt>I don't see Dev Mode annotations</dt><dd>Dev Mode needs a paid Figma seat. Use <b>Create notes panel beside frame</b> instead.</dd>
+<dt>The AI alt-text request failed</dt><dd>Check the API key at console.anthropic.com and that your account has credit. Everything else works without a key.</dd>
+</dl></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.log{display:grid;gap:14px;margin-top:20px}
+.rel{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;border-top:1px solid var(--line);padding-top:16px}
+.rel b{font:800 20px Manrope;display:block}.rel time{color:var(--mute);font-size:14px}
+.rel ul{margin:0;padding-left:18px;color:var(--mute)}
+@media(max-width:600px){.rel{grid-template-columns:1fr;gap:6px}}
+</style>
+<section class="band" id="changelog">
+  <div class="wrap">
+    <h2>Release notes</h2>
+    <div class="log" id="log"></div>
+  </div>
+</section>
+
+<style>
+.faq{background:var(--panel)}
+details{background:var(--bg);border-radius:14px;padding:4px 18px;margin-bottom:10px;border:1px solid var(--line)}
+summary{cursor:pointer;font:700 17px Manrope;min-height:48px;display:flex;align-items:center}
+details p{color:var(--mute)}
+</style>
+<section class="band faq" id="faq">
+  <div class="wrap" style="max-width:900px">
+    <h2>Questions</h2>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+</main>
+
+<style>
+footer{background:#0c1424;color:#c4cde2}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:24px}
+footer h2{color:#fff;margin:0 0 8px;font:700 15px Manrope}
+footer a{display:block;text-decoration:none;color:#c4cde2;padding:4px 0;font-size:14px}
+footer a:hover{color:#fff}
+footer .logo{color:#fff;margin-bottom:10px}
+footer small{display:block;margin-top:28px;font-size:13px;color:#8c97b3}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr 1fr}}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <div><a class="logo" href="#top"><i aria-hidden="true">◐</i>Clearsight</a><p style="font-size:14px">An accessibility toolkit for teams who design in Figma. Testing, annotation and hand-off in one place.</p></div>
+    <div><h2>Product</h2><a href="#features">Testing tools</a><a href="#features">Annotation tools</a><a href="#beyond">Browser extension</a><a href="#beyond">CI/CD</a></div>
+    <div><h2>Learn</h2><a href="#docs">Documentation</a><a href="#wcag">WCAG coverage</a><a href="#install">Install</a><a href="#docs">Docs</a><a href="#changelog">Release notes</a><a href="#faq">FAQ</a></div>
+    <div><h2>Standards</h2><a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a><a href="https://www.section508.gov/">Section 508</a><a href="https://ec.europa.eu/social/main.jsp?catId=1202">European Accessibility Act</a></div>
+  </div>
+  <div class="wrap"><small>© 2026 Clearsight. Clearsight is independent and isn't affiliated with Figma or any other accessibility vendor.</small></div>
+</footer>
+
+<script>
+{
+const ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I = {
+  contrast: ic('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>'),
+  type: ic('<path d="M5 19 10 5h1l5 14M7 14h7"/><path d="M17 9h3M18.5 9v10"/>'),
+  target: ic('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'),
+  eye: ic('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+  audit: ic('<path d="M9 5h10M9 12h10M9 19h10"/><path d="m3.5 5 1.2 1.2L7 4M3.5 12l1.2 1.2L7 11M3.5 19l1.2 1.2L7 18"/>'),
+  image: ic('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/>'),
+  focus: ic('<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a4 4 0 0 1 0 8h-4a4 4 0 0 0 0 8"/>'),
+  heading: ic('<path d="M5 5v14M13 5v14M5 12h8"/><path d="M17 10l2-1v10"/>'),
+  landmark: ic('<rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 2"/><path d="M3 9h18M9 9v12"/>'),
+  note: ic('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'),
+  code: ic('<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/>'),
+  lang: ic('<path d="M4 6h16M4 12h10M4 18h7"/><path d="m16 15 2.5 5 2.5-5"/>')
+};
+const card = (f) => `<div class="card">${I[f.i]}<h3>${f.t}</h3><p>${f.d}</p>${f.l ? `<ul>${f.l.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}</div>`;
+const testing = [
+  { i: 'contrast', t: 'Contrast checker', d: 'WCAG 2.2 AA and AAA plus APCA, measured against what is really behind your text.', l: ['Works through overlays, gradients and photos (real pixels)', 'Nearest passing colours that keep your hue', 'Picks from your design-system styles and variables'] },
+  { i: 'audit', t: 'Scan & fix', d: 'Audit a frame or a whole page. Results are grouped into violations, potential issues and passes, by frame.', l: ['Fix all contrast and typography in one click', 'Buttons keep their label colour and the fill adjusts', 'Ignore issues, skip instances, see what’s new since last scan'] },
+  { i: 'type', t: 'Typography', d: 'Minimum sizes, paragraph line height, long all-caps and justified text, with one-click fixes.' },
+  { i: 'target', t: 'Touch targets', d: 'Checks tap areas against 24px (AA), 44px (AAA and iOS) or 48px (Android).' },
+  { i: 'eye', t: 'Vision simulator', d: 'Eight simulations, including protanopia, deuteranopia, tritanopia, achromatopsia, blur and cataracts. Place them side by side on the canvas.' },
+  { i: 'lang', t: 'Language checks', d: 'Flags vague links like “Click here”, instructions that rely on colour or position, and hard-to-read paragraphs.' }
+];
+const annotate = [
+  { i: 'image', t: 'Alt text', d: 'Write, check and store descriptions on the layer, or mark images decorative.', l: ['Live warnings for “image of…” and file names', 'Optional AI suggestions in 7 languages (your own API key)', 'Find every image still missing alt text'] },
+  { i: 'focus', t: 'Focus order', d: 'Auto-detect interactive elements and number them in reading order. Reorder with arrows, and see a list with each element’s text.' },
+  { i: 'heading', t: 'Headings & roles', d: 'H1 to H6 suggested from your type scale, plus roles and states such as button, link, tab and dialog.' },
+  { i: 'landmark', t: 'Landmarks', d: 'Header, navigation, main, aside, footer, search and form, detected from layer names.' },
+  { i: 'note', t: 'Screen-reader notes', d: 'Notes for VoiceOver, TalkBack, ARIA, Narrator and React Native, drafted for every control. Missing labels are flagged.' },
+  { i: 'code', t: 'Developer hand-off', d: 'A notes panel beside each frame, Figma Dev Mode annotations, and code for HTML/ARIA, SwiftUI, Jetpack Compose and React Native.' }
+];
+document.getElementById('testing').innerHTML = testing.map(card).join('');
+document.getElementById('annotate').innerHTML = annotate.map(card).join('');
+
+const roles = [
+  { h: 'Fix issues while the design is still cheap to change', p: 'Run Scan & fix on a frame, apply the safe fixes, and keep your intent: colours keep their hue and come from your own styles when one passes.',
+    l: [['Contrast you can trust', 'Measured over overlays, gradients and photos, not guessed from one fill.'], ['Fix all', 'Contrast and typography fixed in one click, with a re-scan to prove it.'], ['Vision simulator', 'See the screen as people with colour blindness or low vision do.']] },
+  { h: 'Get specs you can build from', p: 'Annotations become code. Pick your platform and copy semantics that match the design, including names, roles, headings, landmarks and focus order.',
+    l: [['Code snippets', 'HTML/ARIA, SwiftUI, Jetpack Compose, React Native.'], ['Dev Mode annotations', 'Read the notes while inspecting a design in Figma.'], ['Browser extension and CI', 'Check the built product too (in development).']] },
+  { h: 'Know where accessibility stands', p: 'Every scan is kept with a timestamp, so you can see what’s new and what’s resolved. Turn violations into tickets in a click.',
+    l: [['Scan history', 'Violations, potential issues and passes over time, per frame.'], ['Tickets', 'Copy violations as Jira, Linear or GitHub issues with WCAG references and design links.'], ['CSV export', 'Paste results straight into a sheet for reporting.']] }
+];
+const pane = document.getElementById('rolePane');
+const showRole = (n) => {
+  const r = roles[n];
+  pane.innerHTML = `<div><h3 style="font-size:26px">${r.h}</h3><p class="lead">${r.p}</p></div><ul>${r.l.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join('')}</ul>`;
+  document.querySelectorAll('#roleTabs button').forEach((b) => b.setAttribute('aria-selected', String(+b.dataset.r === n)));
+};
+document.querySelectorAll('#roleTabs button').forEach((b) => b.addEventListener('click', () => showRole(+b.dataset.r)));
+showRole(0);
+
+const crit = [
+  ['1.1.1', 'Non-text content', 'Alt text tool, missing and weak alt-text checks', 'A'],
+  ['1.3.1', 'Info and relationships', 'Headings, landmarks, roles and screen-reader notes', 'A'],
+  ['1.3.3', 'Sensory characteristics', 'Language check for colour, shape and position instructions', 'A'],
+  ['1.4.1', 'Use of colour', 'Vision simulator, sensory wording check', 'A'],
+  ['1.4.3', 'Contrast (minimum)', 'Contrast checker, audit and auto-fix, 4.5:1 and 3:1', 'AA'],
+  ['1.4.6', 'Contrast (enhanced)', 'AAA conformance option, 7:1 and 4.5:1', 'AAA'],
+  ['1.4.11', 'Non-text contrast', 'Icons and input borders at 3:1', 'AA'],
+  ['1.4.12', 'Text spacing', 'Paragraph line-height check and fix', 'AA'],
+  ['2.4.3', 'Focus order', 'Focus order annotations and list', 'A'],
+  ['2.4.4', 'Link purpose', 'Vague link text check', 'A'],
+  ['2.4.6', 'Headings and labels', 'Heading detection, missing-label flags', 'AA'],
+  ['2.5.8', 'Target size (minimum)', 'Touch targets at 24, 44 or 48px', 'AA'],
+  ['4.1.2', 'Name, role, value', 'Screen-reader notes and hand-off code', 'A']
+];
+document.getElementById('crit').innerHTML = crit.map(([n, t, d, l]) => `<div class="cr"><b>${n}</b><span>${t}</span><em>${d}</em><span class="lv">${l}</span></div>`).join('');
+
+const log = [
+  ['3.1', 'Dec 21, 2026', ['Typography page: change size and alignment live, apply to all matching text', 'Touch targets page for iOS, Android and Web, with Enlarge to minimum', 'Ghosting and bright-light simulations, and choose which simulations to place', 'Focus path joining focus stops, platform labels for headings and landmarks', 'Accessible name, TV and general screen-reader notes', 'Settings: launch tool, colour format, contrast model, defaults, show or hide tools', 'Eyedropper, and duplicate issues grouped in the audit']],
+  ['Browser extension 1.0 and CI 1.0', 'Dec 21, 2026', ['Side-panel audit of live pages, with focus-order overlay, vision filters and exports', 'clearsight-ci: 15 source rules, live-URL mode, outputs for SARIF, JUnit, Markdown, GitLab Code Quality and JSON, baselines, and templates for GitHub, GitLab, Bitbucket and pre-commit']],
+  ['3.0', 'Dec 21, 2026', ['New interface: home screen with testing and annotation tools, one page per tool', 'Contrast for text over photos, measured from real pixels', 'Screen-reader notes auto-drafted for every control, with Windows Narrator and React Native', 'Notes panel beside frames, Figma Dev Mode annotations, code snippets for four platforms', 'Scan history showing new and resolved issues, CSV and ticket export', 'Alt-text quality warnings and optional AI suggestions']],
+  ['2.0', 'Dec 21, 2026', ['Fix all for contrast and typography, with design-system colours', 'Gradients, icons and input borders checked', 'Language checks, ignore issues, auto headings, landmarks and focus order', 'Fixes keep button labels and placeholder fields sensible']],
+  ['1.0', 'Dec 21, 2026', ['Contrast checker with APCA, vision simulator, page audit, focus order, landmarks, headings and alt text']]
+];
+document.getElementById('log').innerHTML = log.map(([v, d, l]) => `<div class="rel"><div><b>${/^\d/.test(v) ? 'Version ' + v : v}</b><time>${d}</time></div><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const faqs = [
+  ['Do developers need Figma to use Clearsight?', 'No. The browser extension audits any live web page, and the CI/CD check runs in GitHub, GitLab or Bitbucket on every pull request. See the documentation for install steps.'],
+  ['Does Clearsight send my designs anywhere?', 'No. Every check runs inside Figma on your computer. The only exception is AI alt text, which you have to turn on yourself. It sends the one selected image to Anthropic’s API using your own key.'],
+  ['Can it make my product WCAG compliant?', 'It catches a large share of design-stage problems and maps each one to WCAG 2.2. Conformance also depends on how the product is built, so test the coded product with assistive technology too.'],
+  ['Does it work in the Figma browser app?', 'Once Clearsight is published to Figma Community, yes. While it’s a development plugin, Figma only lets you import it in the desktop app.'],
+  ['Can developers use it without edit access?', 'Developers can read Clearsight’s notes in Figma’s Dev Mode, which needs a paid Figma seat, or in the notes panel beside each frame. Code snippets can be copied from the plugin.'],
+  ['Why can’t it suggest colours from shared team libraries?', 'Figma only gives plugins those colours by importing them into the file. Clearsight uses the file’s own styles and variables instead. Library suggestions are planned for the team cloud.'],
+  ['Why are monitoring and team reports “planned”?', 'A plugin only runs while it’s open. Watching files around the clock needs a hosted service using the Figma API, which Clearsight doesn’t run yet.']
+];
+document.getElementById('faqs').innerHTML = faqs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+const docIds = [...document.querySelectorAll('.doc')].map((d) => d.id);
+const showDoc = (id) => {
+  document.querySelectorAll('.doc').forEach((d) => d.classList.toggle('on', d.id === id));
+  document.querySelectorAll('.dnav a').forEach((a) => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + id) || a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'page' : ''));
+  document.querySelectorAll('.dnav a').forEach((a) => { if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  document.getElementById('dsel').value = id;
+};
+const route = () => {
+  const h = location.hash.slice(1);
+  if (docIds.includes(h)) { showDoc(h); document.getElementById('docs').scrollIntoView(); }
+  else if (!document.querySelector('.doc.on')) showDoc(docIds[0]);
+};
+window.addEventListener('hashchange', route);
+document.getElementById('dsel').addEventListener('change', (e) => { location.hash = e.target.value; });
+route();
+
+document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent); b.textContent = 'Copied'; }
+  catch (e) { b.textContent = 'Select & copy'; }
+  setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+}));
+}
+</script>
+</body>
+</html>

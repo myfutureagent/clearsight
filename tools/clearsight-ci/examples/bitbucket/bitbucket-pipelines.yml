@@ -1,0 +1,21 @@
+# bitbucket-pipelines.yml — Bitbucket picks up JUnit XML from test-reports/ automatically
+image: node:20
+pipelines:
+  pull-requests:
+    '**':
+      - step:
+          name: Accessibility (Clearsight)
+          script:
+            - mkdir -p test-reports
+            - node tools/clearsight-ci/bin/clearsight-ci.js src --format junit,markdown,json --out-dir test-reports --baseline .clearsight-baseline.json
+          artifacts:
+            - test-reports/**
+  branches:
+    main:
+      - step:
+          name: Accessibility (Clearsight)
+          script:
+            - mkdir -p test-reports
+            - node tools/clearsight-ci/bin/clearsight-ci.js src --format junit,json --out-dir test-reports
+          artifacts:
+            - test-reports/**

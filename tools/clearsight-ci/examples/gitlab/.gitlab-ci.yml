@@ -1,0 +1,29 @@
+# Add to .gitlab-ci.yml — shows results in the Merge Request widget
+# (Code Quality + Test reports) and fails the pipeline on new errors.
+accessibility:
+  image: node:20
+  stage: test
+  script:
+    - node tools/clearsight-ci/bin/clearsight-ci.js src --format codeclimate,junit,markdown --out-dir reports --baseline .clearsight-baseline.json
+  artifacts:
+    when: always
+    reports:
+      codequality: reports/gl-code-quality-report.json
+      junit: reports/clearsight-junit.xml
+    paths:
+      - reports/
+    expire_in: 2 weeks
+
+# Live pages (optional): use the official Playwright image
+accessibility-live:
+  image: mcr.microsoft.com/playwright:v1.49.0-jammy
+  stage: test
+  rules:
+    - if: $PREVIEW_URL
+  script:
+    - npm i --no-save playwright
+    - node tools/clearsight-ci/bin/clearsight-ci.js --url "$PREVIEW_URL" --format junit,markdown --out-dir reports-live
+  artifacts:
+    when: always
+    reports:
+      junit: reports-live/clearsight-junit.xml

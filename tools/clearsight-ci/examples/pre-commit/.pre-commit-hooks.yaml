@@ -1,0 +1,6 @@
+# For the pre-commit framework (https://pre-commit.com) — put this file at the root of the clearsight-ci repo
+- id: clearsight
+  name: Clearsight accessibility check
+  entry: clearsight-ci
+  language: node
+  files: \.(html?|jsx|tsx|vue|svelte)$

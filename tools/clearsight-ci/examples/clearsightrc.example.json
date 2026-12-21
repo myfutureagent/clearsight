@@ -1,0 +1,16 @@
+{
+  "level": "AA",
+  "include": ["**/*.html", "**/*.jsx", "**/*.tsx", "**/*.vue"],
+  "ignore": ["**/node_modules/**", "**/dist/**", "legacy/**", "**/*.stories.tsx"],
+  "rules": {
+    "img-alt-quality": "warning",
+    "heading-order": "warning",
+    "tabindex-positive": "error",
+    "link-text-vague": "off"
+  },
+  "failOn": "error",
+  "maxIssues": 0,
+  "baseline": ".clearsight-baseline.json",
+  "urls": [],
+  "allowPageErrors": false
+}
